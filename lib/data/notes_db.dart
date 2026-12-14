@@ -39,6 +39,20 @@ class NotesDb {
     return rows.map(Note.fromMap).toList();
   }
 
+  /// 关键词搜索：标题或正文包含关键词。
+  /// 条件用参数化 where/whereArgs，用户输入只是值，不会变成 SQL 代码。
+  Future<List<Note>> search(String keyword) async {
+    final db = await database;
+    final pattern = '%$keyword%';
+    final rows = await db.query(
+      'notes',
+      where: 'title LIKE ? OR body LIKE ?',
+      whereArgs: [pattern, pattern],
+      orderBy: 'pinned DESC, updatedAt DESC',
+    );
+    return rows.map(Note.fromMap).toList();
+  }
+
   Future<int> insert(Note note) async {
     final db = await database;
     return db.insert('notes', note.toMap());

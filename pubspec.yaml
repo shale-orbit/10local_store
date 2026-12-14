@@ -37,6 +37,7 @@ dependencies:
   shared_preferences: ^2.5.6
   sqflite: ^2.4.7
   path: ^1.9.1
+  path_provider: ^2.1.6
 
 dev_dependencies:
   flutter_test:
@@ -90,3 +91,11 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+# 本机安全软件会拦截 :jni 模块 CMake 原生构建的写文件操作
+#（.cxx/hash_key.txt 拒绝访问）。shared_preferences_android 2.5.x 与
+# path_provider_android 2.3.x 会引入 jni 原生模块，下面固定的版本没有；
+# 本案例只用布尔键值读写与文档目录取路径，功能一致。
+dependency_overrides:
+  shared_preferences_android: 2.4.23
+  path_provider_android: 2.2.17
