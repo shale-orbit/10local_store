@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../theme_controller.dart';
+import 'notes_page.dart';
 import 'settings_page.dart';
 
 /// 首页：本课案例的功能入口。
-/// 步骤一只有「设置（主题记忆）」，步骤二起会接入「备忘录」。
+/// 步骤一：设置（主题记忆）；步骤二：备忘录（sqflite CRUD）。
 class HomePage extends StatelessWidget {
   const HomePage({super.key, required this.theme});
 
@@ -16,6 +17,17 @@ class HomePage extends StatelessWidget {
       appBar: AppBar(title: const Text('local_store')),
       body: ListView(
         children: [
+          ListTile(
+            leading: const Icon(Icons.note_alt_outlined),
+            title: const Text('备忘录'),
+            subtitle: const Text('sqflite：新增 / 编辑 / 删除 / 置顶'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const NotesPage()),
+              );
+            },
+          ),
           ListTile(
             leading: const Icon(Icons.settings_outlined),
             title: const Text('设置'),
